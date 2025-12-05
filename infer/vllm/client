@@ -83,20 +83,20 @@ echo "$(date) -- starting ${instance}"
 echo        &>> ${odir}/client.log.${instance}
 echo ${cmd} &>> ${odir}/client.log.${instance}
 echo        &>> ${odir}/client.log.${instance}
-eval ${cmd} &>> ${odir}/client.log.${instance}
+eval ${cmd} 2>&1 | tee -a ${odir}/client.log.${instance}
 
 
 echo "$(date) -- finished ${instance}"
 
-} &
+}
 
 instance=$(( instance + 1 ))
 
 done
 
-echo "$(date) -- clients started; waiting for completion ..."
+#echo "$(date) -- clients started; waiting for completion ..."
 
-wait
+#wait
 
 echo "$(date) -- all done!"
 
